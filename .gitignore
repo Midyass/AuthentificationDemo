@@ -1,0 +1,11 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.log
+*.mdf
+*.ldf
+.env
+secrets.json
+client_secret*.json
