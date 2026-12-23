@@ -1,0 +1,18 @@
+@model (string Title, string Text, bool Open, string Action)
+
+<div class="space">
+    <span class="lock @(Model.Open ? "open" : "")" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="@(Model.Open ? "M8 11V7a4 4 0 0 1 7.5-2" : "M8 11V7a4 4 0 0 1 8 0v4")" />
+        </svg>
+    </span>
+    <div>
+        <h2>@Model.Title</h2>
+        <p>@Model.Text</p>
+    </div>
+    <div class="space-action">
+        <span class="state @(Model.Open ? "open" : "")">@(Model.Open ? "Open to you" : "Locked")</span>
+        <a class="btn btn-quiet" asp-area="" asp-controller="Espace" asp-action="@Model.Action">Visit</a>
+    </div>
+</div>

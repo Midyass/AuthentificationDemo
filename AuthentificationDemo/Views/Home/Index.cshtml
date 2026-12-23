@@ -1,8 +1,21 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole("Admin");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero">
+    <h1>@(signedIn ? "Welcome back" : "Three spaces, three levels of access")</h1>
+    <p>@(signedIn ? $"You are signed in as {User.Identity?.Name}." : "Anyone can visit the public space. Sign in to open your client area.")</p>
+    @if (!signedIn)
+    {
+        <a class="btn btn-primary btn-lg me-2" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+        <a class="btn btn-quiet btn-lg" asp-area="Identity" asp-page="/Account/Register">Create account</a>
+    }
+</div>
+
+<div class="spaces">
+    <partial name="_Space" model='("Public space", "Open to every visitor.", true, "Public")' />
+    <partial name="_Space" model='("Client area", "For signed-in users.", signedIn, "EspaceClient")' />
+    <partial name="_Space" model='("Private space", "For administrators only.", isAdmin, "Private")' />
 </div>

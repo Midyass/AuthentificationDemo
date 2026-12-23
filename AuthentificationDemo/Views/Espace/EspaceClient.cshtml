@@ -1,7 +1,8 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
 @{
+    ViewData["Title"] = "Client area";
 }
-<h1>Client Area</h1>
-<p>Welcome to your client area!</p>
+<div class="panel">
+    <h1>Client area</h1>
+    <p class="muted">Welcome to your client area, @User.Identity?.Name.</p>
+    <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Manage/Index">View your profile</a>
+</div>
