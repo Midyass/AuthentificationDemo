@@ -105,3 +105,5 @@ input.form-control:not([type=file]) { min-height: 46px; }
   .space { grid-template-columns: 52px 1fr; }
   .space-action { grid-column: 2; }
 }
+
+.code-input { font-size: 1.6rem; letter-spacing: .5em; text-align: center; }

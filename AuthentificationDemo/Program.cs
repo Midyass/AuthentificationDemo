@@ -12,8 +12,8 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 {
-    options.SignIn.RequireConfirmedAccount = false; 
-    options.SignIn.RequireConfirmedEmail = false;
+    options.SignIn.RequireConfirmedAccount = true; 
+    options.SignIn.RequireConfirmedEmail = true ;
     options.SignIn.RequireConfirmedPhoneNumber = false;
 }
 ).AddRoles<IdentityRole>()
@@ -33,6 +33,9 @@ if (!string.IsNullOrEmpty(googleClientId) && !string.IsNullOrEmpty(googleClientS
 
 
 
+
+// Sends Identity emails to the SMTP server in appsettings.json (Mailpit in development).
+builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, AuthentificationDemo.Services.EmailSender>();
 
 builder.Services.AddControllersWithViews();
 
